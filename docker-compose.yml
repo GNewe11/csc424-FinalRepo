@@ -1,0 +1,43 @@
+version: "5.0"
+
+services:
+ backend:
+  build: ./backend-docker-info-api
+  container_name: backend
+  expose:
+   - "3001"
+  networks:
+   - app-net
+
+ frontend-proj1:
+  build: ./project1-csc424-home
+  container_name: frontend-proj1
+  expose:
+   - "5173"
+  networks:
+   - app-net
+
+ frontend-proj2:
+  build: ./project2-docker-info
+  container_name: frontend-proj2
+  expose:
+   - "5174"
+  networks:
+   - app-net
+
+ nginx:
+  build: ./nginx
+  container_name: nginx
+  ports:
+   - "80:80"
+  depends_on:
+   - backend
+   - frontend-proj1
+   - frontend-proj2
+  networks:
+   - app-net
+
+networks:
+ app-net:
+  driver: bridge
+
